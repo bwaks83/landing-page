@@ -28,35 +28,58 @@
   }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  
-<link
-  rel="preload"
-  as="style"
-  href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Montserrat:wght@300;400;500;600&display=swap"
-  onload="this.onload=null;this.rel='stylesheet'"
->
+  <link rel="preload" href="fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/playfair-display-latin.woff2') format('woff2');}
+    @font-face{font-family:'Playfair Display';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/playfair-display-latin.woff2') format('woff2');}
+    @font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/playfair-display-latin.woff2') format('woff2');}
+    @font-face{font-family:'Montserrat';font-style:normal;font-weight:300;font-display:swap;src:url('fonts/montserrat-latin.woff2') format('woff2');}
+    @font-face{font-family:'Montserrat';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/montserrat-latin.woff2') format('woff2');}
+    @font-face{font-family:'Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/montserrat-latin.woff2') format('woff2');}
+    @font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url('fonts/montserrat-latin.woff2') format('woff2');}
+  </style>
 
-<noscript>
-  <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Montserrat:wght@300;400;500;600&display=swap"
-  >
-</noscript>
-
-<!-- Google Tag: Google Ads + GA4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-632769201"></script>
+<!-- Google Tag: Google Ads + GA4, deferred until the page is interactive -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
-  // Google Ads
   gtag('config', 'AW-632769201');
-
-  // Google Analytics 4
   gtag('config', 'G-WJXFE67755');
+
+  (function(){
+    var loaded = false;
+    var interactionEvents = ['pointerdown', 'touchstart', 'keydown'];
+
+    function loadGoogleTag(){
+      if (loaded) return;
+      loaded = true;
+      interactionEvents.forEach(function(eventName){
+        window.removeEventListener(eventName, loadGoogleTag, true);
+      });
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=AW-632769201';
+      document.head.appendChild(script);
+    }
+
+    interactionEvents.forEach(function(eventName){
+      window.addEventListener(eventName, loadGoogleTag, {once:true, passive:true, capture:true});
+    });
+
+    window.addEventListener('load', function(){
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadGoogleTag, {timeout:3500});
+      } else {
+        setTimeout(loadGoogleTag, 2500);
+      }
+    }, {once:true});
+
+    document.addEventListener('visibilitychange', function(){
+      if (document.visibilityState === 'hidden') loadGoogleTag();
+    }, {once:true});
+  })();
 </script>
 
   <style>
@@ -7771,6 +7794,33 @@ body > section:not(#hero),
 #global-network-wrap .gn-eyebrow,
 #faq .sc-faq-eyebrow{
   font-size:11px !important;
+}
+</style>
+
+<style>
+/* ===== INITIAL RENDER PERFORMANCE =====
+   Reserve the above-the-fold geometry and skip layout/paint work for sections
+   that are still outside the viewport. */
+#hero .hero-subhead{min-block-size:1.35em;}
+#hero .hero-title-main{min-block-size:1.09em;}
+#hero .hero-title-support{min-block-size:3.1em;}
+#hero .hero-cta-row{min-block-size:48px;}
+
+#clients,
+#industries,
+#why-scent-company,
+#business-impact,
+#services,
+#global-network-wrap,
+#contact-section-wrap,
+#faq{
+  content-visibility:auto;
+  contain-intrinsic-size:auto 900px;
+}
+
+@media(max-width:768px){
+  #hero .hero-title-main{min-block-size:1.12em;}
+  #hero .hero-title-support{min-block-size:4.86em;}
 }
 </style>
 
