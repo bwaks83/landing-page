@@ -3924,15 +3924,15 @@ img{
     </p>
   </header>
   <div class="setores-cards">
-    <a class="setor-card setor-card-link" href="https://www.scentcompanyusa.com/retail.html" aria-label="Explore scent solutions for retail">
+    <a class="setor-card setor-card-link" href="#contact-section-wrap" aria-label="Start a scent consultation for retail">
       <div class="setor-card__media"><div class="setor-card__img"><img src="images/retail.webp" alt="Luxury retail interior" loading="lazy" decoding="async" fetchpriority="low" width="900" height="675" /></div></div>
       <div class="setor-card__body"><h3 class="setor-card__title">Retail</h3><p class="setor-card__desc">Create an in-store atmosphere that reinforces brand identity and increases perceived value.</p></div>
     </a>
-    <a class="setor-card setor-card-link" href="https://www.scentcompanyusa.com/hospitality.html" aria-label="Explore scent solutions for hotels and hospitality">
+    <a class="setor-card setor-card-link" href="#contact-section-wrap" aria-label="Start a scent consultation for hotels and hospitality">
       <div class="setor-card__media"><div class="setor-card__img"><img src="images/hotels.webp" alt="Luxury hotel lobby interior" loading="lazy" decoding="async" fetchpriority="low" width="900" height="675" /></div></div>
       <div class="setor-card__body"><h3 class="setor-card__title">Hotels</h3><p class="setor-card__desc">Design a signature arrival experience for lobbies, spas, restaurants and guest-facing areas.</p></div>
     </a>
-    <a class="setor-card setor-card-link" href="https://www.scentcompanyusa.com/high-rise.html" aria-label="Explore scent solutions for high-rise properties">
+    <a class="setor-card setor-card-link" href="#contact-section-wrap" aria-label="Start a scent consultation for high-rise properties">
       <div class="setor-card__media"><div class="setor-card__img"><img src="images/high-rise.webp" alt="Luxury high-rise residential lobby" loading="lazy" decoding="async" fetchpriority="low" width="900" height="675" /></div></div>
       <div class="setor-card__body"><h3 class="setor-card__title">High Rise</h3><p class="setor-card__desc">Elevate lobbies, amenities and common areas with a refined scent experience for residents and guests.</p></div>
     </a>
@@ -8943,6 +8943,26 @@ html body > section#contact-section-wrap,
   next&&next.addEventListener('click',function(){render(active+1);});
   dots.forEach(function(dot,i){dot.addEventListener('click',function(){render(i);});});
   cards.forEach(function(card,i){card.addEventListener('click',function(event){if(!card.classList.contains('is-active')){event.preventDefault();render(i);}});});
+  var swipeSurface=section.querySelector('.setores-cards');
+  var touchStartX=0;
+  var touchStartY=0;
+  if(swipeSurface){
+    swipeSurface.addEventListener('touchstart',function(event){
+      if(!window.matchMedia('(max-width:768px)').matches || !event.touches.length) return;
+      touchStartX=event.touches[0].clientX;
+      touchStartY=event.touches[0].clientY;
+    },{passive:true});
+    swipeSurface.addEventListener('touchend',function(event){
+      if(!window.matchMedia('(max-width:768px)').matches || !event.changedTouches.length) return;
+      var touch=event.changedTouches[0];
+      var deltaX=touch.clientX-touchStartX;
+      var deltaY=touch.clientY-touchStartY;
+      if(Math.abs(deltaX)>45 && Math.abs(deltaX)>Math.abs(deltaY)*1.15){
+        event.preventDefault();
+        render(deltaX<0?active+1:active-1);
+      }
+    },{passive:false});
+  }
   render(0);
 })();
 </script>
@@ -9254,7 +9274,7 @@ html body > section#contact-section-wrap,
   #industries .setor-card__desc{
     max-width:30ch !important;
     color:rgba(255,255,255,.82) !important;
-    font-size:13px !important;
+    font-size:14px !important;
     line-height:1.55 !important;
     margin:0 !important;
     text-align:left !important;
